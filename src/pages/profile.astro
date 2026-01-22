@@ -1,0 +1,327 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getCollection } from "astro:content";
+import {
+    Mail,
+    Phone,
+    MapPin,
+    Github,
+    Linkedin,
+    Calendar,
+    GraduationCap,
+    Award,
+    Code,
+    Database,
+    Wrench,
+    Briefcase,
+    User,
+} from "lucide-react";
+import { SITE } from "../config";
+
+// Obtener certificaciones y educación
+const education = (await getCollection("books")).sort(
+    (a, b) => b.data.year - a.data.year,
+);
+
+// Obtener proyectos destacados
+const projects = (await getCollection("publications"))
+    .filter((p) => p.data.featured)
+    .sort((a, b) => b.data.year - a.data.year)
+    .slice(0, 3);
+---
+
+<Layout title="Profile">
+    <div class="max-w-7xl mx-auto px-4 py-12 sm:py-20">
+        <!-- Header Section -->
+        <div class="max-w-3xl mx-auto text-center mb-16">
+            <h1
+                class="text-4xl font-bold text-gray-900 mb-4"
+                data-i18n-key="nav.profile"
+            >
+                Perfil Completo
+            </h1>
+            <p class="text-lg text-gray-600" data-i18n-key="profile.subtitle">
+                Información profesional, habilidades y experiencia
+            </p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-8">
+            <!-- Sidebar - Información de Contacto -->
+            <div class="lg:col-span-1 space-y-6">
+                <div
+                    class="bg-white rounded-xl shadow-sm border border-gray-100 p-6"
+                >
+                    <div
+                        class="w-32 h-32 mx-auto mb-4 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white text-4xl font-bold"
+                    >
+                        {
+                            SITE.author
+                                .split(" ")
+                                .map((n) => n[0])
+                                .join("")
+                                .slice(0, 2)
+                        }
+                    </div>
+                    <h2
+                        class="text-xl font-bold text-gray-900 text-center mb-2"
+                    >
+                        {SITE.author}
+                    </h2>
+                    <p class="text-gray-600 text-center mb-4">
+                        {SITE.university}
+                    </p>
+                </div>
+
+                <!-- Información de Contacto -->
+                <div
+                    class="bg-white rounded-xl shadow-sm border border-gray-100 p-6"
+                >
+                    <h3
+                        class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2"
+                    >
+                        <Mail className="w-5 h-5 text-blue-600" />
+                        <span data-i18n-key="profile.contact">Contacto</span>
+                    </h3>
+                    <div class="space-y-3">
+                        <a
+                            href={`mailto:${SITE.email}`}
+                            class="flex items-center gap-3 text-gray-600 hover:text-blue-600 transition-colors group"
+                        >
+                            <Mail
+                                className="w-4 h-4 text-gray-400 group-hover:text-blue-600"
+                            />
+                            <span class="text-sm break-all">{SITE.email}</span>
+                        </a>
+                        <div class="flex items-center gap-3 text-gray-600">
+                            <Phone className="w-4 h-4 text-gray-400" />
+                            <span class="text-sm">{SITE.phone}</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-gray-600">
+                            <MapPin className="w-4 h-4 text-gray-400" />
+                            <span class="text-sm">{SITE.location}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Redes Sociales -->
+                <div
+                    class="bg-white rounded-xl shadow-sm border border-gray-100 p-6"
+                >
+                    <h3
+                        class="text-lg font-bold text-gray-900 mb-4"
+                        data-i18n-key="profile.social"
+                    >
+                        Redes Sociales
+                    </h3>
+                    <div class="space-y-3">
+                        <a
+                            href="https://github.com/CesarArathAP"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="flex items-center gap-3 text-gray-600 hover:text-blue-600 transition-colors group"
+                        >
+                            <Github
+                                className="w-5 h-5 text-gray-400 group-hover:text-blue-600"
+                            />
+                            <span class="text-sm">GitHub</span>
+                        </a>
+                        <a
+                            href="https://linkedin.com/in/cesar-angeles"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="flex items-center gap-3 text-gray-600 hover:text-blue-600 transition-colors group"
+                        >
+                            <Linkedin
+                                className="w-5 h-5 text-gray-400 group-hover:text-blue-600"
+                            />
+                            <span class="text-sm">LinkedIn</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="lg:col-span-2 space-y-8">
+                <!-- Sobre Mí -->
+                <section
+                    class="bg-white rounded-xl shadow-sm border border-gray-100 p-8"
+                >
+                    <h2
+                        class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-2"
+                    >
+                        <User className="w-6 h-6 text-blue-600" />
+                        <span data-i18n-key="profile.about">Sobre Mí</span>
+                    </h2>
+                    <div class="prose prose-gray max-w-none text-gray-600">
+                        Soy estudiante de la carrera Ingeniería en Desarrollo y
+                        Gestión de Software Multiplataforma, cursada en la
+                        Universidad Tecnológica de Tulancingo. Cuento con
+                        experiencia práctica adquirida durante mi estadía de
+                        TSU, el desarrollo de tres proyectos integradores y 2
+                        Hackathons, donde he aplicado mis conocimientos en
+                        análisis, desarrollo y gestión de software web y móvil.
+                    </div>
+                </section>
+
+                <!-- Educación -->
+                <section
+                    class="bg-white rounded-xl shadow-sm border border-gray-100 p-8"
+                >
+                    <h2
+                        class="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2"
+                    >
+                        <GraduationCap className="w-6 h-6 text-blue-600" />
+                        <span data-i18n-key="profile.education">
+                            Educación y Certificaciones
+                        </span>
+                    </h2>
+                    <div class="space-y-4">
+                        {
+                            education.map((item) => (
+                                <div class="border-l-4 border-blue-500 pl-4 py-2">
+                                    <h3 class="font-bold text-gray-900">
+                                        {item.data.title}
+                                    </h3>
+                                    <p class="text-gray-600 text-sm">
+                                        {item.data.venue}
+                                    </p>
+                                    <p class="text-gray-500 text-sm flex items-center gap-1 mt-1">
+                                        <Calendar className="w-3 h-3" />
+                                        {item.data.year}
+                                    </p>
+                                </div>
+                            ))
+                        }
+                    </div>
+                </section>
+
+                <!-- Proyectos Destacados -->
+                <section
+                    class="bg-white rounded-xl shadow-sm border border-gray-100 p-8"
+                >
+                    <h2
+                        class="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2"
+                    >
+                        <Award className="w-6 h-6 text-blue-600" />
+                        <span data-i18n-key="profile.projects"
+                            >Proyectos Destacados</span
+                        >
+                    </h2>
+                    <div class="space-y-4">
+                        {
+                            projects.map((project) => (
+                                <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                                    <h3 class="font-bold text-gray-900 mb-2">
+                                        {project.data.title}
+                                    </h3>
+                                    <p class="text-gray-600 text-sm mb-3">
+                                        {project.data.venue} •{" "}
+                                        {project.data.year}
+                                    </p>
+                                    {project.data.links?.code && (
+                                        <a
+                                            href={project.data.links.code}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 text-sm font-medium"
+                                        >
+                                            <Github className="w-4 h-4" />
+                                            <span data-i18n-key="profile.viewGithub">
+                                                Ver en GitHub
+                                            </span>
+                                        </a>
+                                    )}
+                                </div>
+                            ))
+                        }
+                    </div>
+                    <div class="mt-6 text-center">
+                        <a
+                            href="/achievements"
+                            class="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium"
+                            data-i18n-key="profile.viewAll"
+                        >
+                            Ver Todos los Proyectos
+                        </a>
+                    </div>
+                </section>
+
+                <!-- Habilidades -->
+                <section
+                    class="bg-white rounded-xl shadow-sm border border-gray-100 p-8"
+                >
+                    <h2
+                        class="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2"
+                    >
+                        <Code className="w-6 h-6 text-blue-600" />
+                        <span data-i18n-key="profile.skills">
+                            Áreas de Especialización
+                        </span>
+                    </h2>
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <div>
+                            <h3
+                                class="font-bold text-gray-900 mb-3 flex items-center gap-2"
+                            >
+                                <Code className="w-5 h-5 text-blue-600" />
+                                <span data-i18n-key="profile.webMobile">
+                                    Desarrollo Web & Móvil
+                                </span>
+                            </h3>
+                            <ul class="space-y-2 text-gray-600 text-sm">
+                                <li>• React, React Native</li>
+                                <li>• Node.js, Express</li>
+                                <li>• Laravel, PHP</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3
+                                class="font-bold text-gray-900 mb-3 flex items-center gap-2"
+                            >
+                                <Database className="w-5 h-5 text-blue-600" />
+                                <span data-i18n-key="profile.databases"
+                                    >Bases de Datos</span
+                                >
+                            </h3>
+                            <ul class="space-y-2 text-gray-600 text-sm">
+                                <li>• MySQL, SQLite</li>
+                                <li>• MongoDB, Firebase</li>
+                                <li>• Diseño de esquemas</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3
+                                class="font-bold text-gray-900 mb-3 flex items-center gap-2"
+                            >
+                                <Wrench className="w-5 h-5 text-blue-600" />
+                                <span data-i18n-key="profile.tools"
+                                    >Herramientas</span
+                                >
+                            </h3>
+                            <ul class="space-y-2 text-gray-600 text-sm">
+                                <li>• Git/GitHub</li>
+                                <li>• Docker</li>
+                                <li>• Figma, VS Code</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3
+                                class="font-bold text-gray-900 mb-3 flex items-center gap-2"
+                            >
+                                <Briefcase className="w-5 h-5 text-blue-600" />
+                                <span data-i18n-key="profile.methodologies"
+                                    >Metodologías</span
+                                >
+                            </h3>
+                            <ul class="space-y-2 text-gray-600 text-sm">
+                                <li>• SCRUM</li>
+                                <li>• Desarrollo Ágil</li>
+                                <li>• Trabajo en equipo</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</Layout>

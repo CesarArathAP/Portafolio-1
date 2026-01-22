@@ -1,0 +1,110 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { Mail, GraduationCap, BookOpen, Code } from "lucide-react";
+import { SITE } from "../config";
+---
+
+<Layout title="Join Us">
+  <div class="max-w-4xl mx-auto px-4 py-12 sm:py-20">
+    <div class="text-center mb-16">
+      <h1
+        class="text-4xl font-bold text-gray-900 mb-4"
+        data-i18n-key="join.title"
+      >
+        Contacto
+      </h1>
+      <p
+        class="text-lg text-gray-600 max-w-2xl mx-auto"
+        data-i18n-key="join.subtitle"
+      >
+        ¿Tienes un proyecto en mente o quieres colaborar? ¡Contáctame! Estoy
+        siempre abierto a nuevas oportunidades y desafíos.
+      </p>
+    </div>
+
+    <div class="grid gap-8 md:grid-cols-3 mb-16">
+      <div
+        class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow"
+      >
+        <div
+          class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mb-4 text-blue-600"
+        >
+          <GraduationCap className="w-6 h-6" />
+        </div>
+        <h3 class="text-xl font-bold text-gray-900 mb-2">
+          Desarrollo de Software
+        </h3>
+        <p class="text-gray-600 text-sm mb-4">
+          Proyectos de desarrollo web, móvil y aplicaciones empresariales.
+        </p>
+        <ul class="text-sm text-gray-600 space-y-2 list-disc list-inside">
+          <li>Aplicaciones web modernas</li>
+          <li>Desarrollo móvil</li>
+          <li>Soluciones empresariales</li>
+        </ul>
+      </div>
+
+      <div
+        class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow"
+      >
+        <div
+          class="w-12 h-12 bg-green-50 rounded-xl flex items-center justify-center mb-4 text-green-600"
+        >
+          <BookOpen className="w-6 h-6" />
+        </div>
+        <h3 class="text-xl font-bold text-gray-900 mb-2">Consultoría</h3>
+        <p class="text-gray-600 text-sm mb-4">
+          Asesoría técnica y consultoría en proyectos de software.
+        </p>
+        <ul class="text-sm text-gray-600 space-y-2 list-disc list-inside">
+          <li>Arquitectura de software</li>
+          <li>Optimización de procesos</li>
+          <li>Mejores prácticas</li>
+        </ul>
+      </div>
+
+      <div
+        class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow"
+      >
+        <div
+          class="w-12 h-12 bg-purple-50 rounded-xl flex items-center justify-center mb-4 text-purple-600"
+        >
+          <Code className="w-6 h-6" />
+        </div>
+        <h3 class="text-xl font-bold text-gray-900 mb-2">Colaboraciones</h3>
+        <p class="text-gray-600 text-sm mb-4">
+          Abierto a colaboraciones en proyectos innovadores y startups.
+        </p>
+        <ul class="text-sm text-gray-600 space-y-2 list-disc list-inside">
+          <li>Proyectos open source</li>
+          <li>Startups tecnológicas</li>
+          <li>Innovación digital</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="bg-gray-50 rounded-3xl p-8 sm:p-12 text-center">
+      <h2
+        class="text-2xl font-bold text-gray-900 mb-4"
+        data-i18n-key="join.howToApply"
+      >
+        ¿Cómo Contactarme?
+      </h2>
+      <p
+        class="text-gray-600 mb-8 max-w-2xl mx-auto"
+        data-i18n-key="join.applicationText"
+      >
+        Envíame un correo con los detalles de tu proyecto o propuesta. Incluye
+        "[Proyecto]" o "[Colaboración]" en el asunto del correo.
+      </p>
+
+      <a
+        href={`mailto:${SITE.email}`}
+        class="inline-flex items-center gap-2 bg-blue-600 text-white px-8 py-3 rounded-full font-medium hover:bg-blue-700 transition-colors"
+      >
+        <Mail className="w-5 h-5" />
+        <span data-i18n-key="join.sendEmail">Enviar Correo</span>
+      </a>
+    </div>
+  </div>
+</Layout>
