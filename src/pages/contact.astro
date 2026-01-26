@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { SITE, SOCIALS } from "../config";
 ---
 
 <Layout title="Contacto">
@@ -49,7 +50,7 @@ import Layout from "../layouts/Layout.astro";
                                 <div>
                                     <h3 class="font-semibold mb-1">Email</h3>
                                     <p class="text-blue-100">
-                                        contacto@ejemplo.com
+                                        {SITE.email}
                                     </p>
                                 </div>
                             </div>
@@ -78,7 +79,7 @@ import Layout from "../layouts/Layout.astro";
                                     <h3 class="font-semibold mb-1">
                                         Ubicación
                                     </h3>
-                                    <p class="text-blue-100">Ciudad, País</p>
+                                    <p class="text-blue-100">{SITE.location}</p>
                                 </div>
                             </div>
 
@@ -99,7 +100,7 @@ import Layout from "../layouts/Layout.astro";
                                 <div>
                                     <h3 class="font-semibold mb-1">Horario</h3>
                                     <p class="text-blue-100">
-                                        Lunes - Viernes: 9:00 - 18:00
+                                        {SITE.horario}
                                     </p>
                                 </div>
                             </div>
@@ -110,7 +111,7 @@ import Layout from "../layouts/Layout.astro";
                             <h3 class="font-semibold mb-4">Síguenos</h3>
                             <div class="flex gap-4">
                                 <a
-                                    href="https://github.com"
+                                    href={SOCIALS[0].link}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     class="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition-colors"
@@ -126,7 +127,7 @@ import Layout from "../layouts/Layout.astro";
                                     </svg>
                                 </a>
                                 <a
-                                    href="https://linkedin.com"
+                                    href={SOCIALS[1].link}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     class="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition-colors"
