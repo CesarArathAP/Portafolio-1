@@ -1,19 +1,44 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { SITE, SOCIALS } from "../config";
+import { Image } from "astro:assets";
+import heroImage from "../assets/hero-real.jpg";
 ---
 
 <Layout title="Contacto">
     <!-- Hero Section -->
-    <section class="relative py-20 bg-gradient-to-br from-blue-600 to-blue-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section
+        class="relative py-20 overflow-hidden min-h-[400px] flex items-center"
+    >
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <Image
+                src={heroImage}
+                alt="Contacto"
+                class="w-full h-full object-cover"
+                quality={60}
+                format="webp"
+            />
+            <!-- Dark overlay for text readability -->
+            <div
+                class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/40"
+            >
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div
+            class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full"
+        >
             <div class="text-center">
                 <h1
-                    class="text-4xl font-extrabold text-white sm:text-5xl md:text-6xl"
+                    class="text-4xl font-extrabold text-white sm:text-5xl md:text-6xl drop-shadow-lg"
                 >
                     Contacto
                 </h1>
-                <p class="mt-4 text-xl text-blue-100 max-w-2xl mx-auto">
+                <p
+                    class="mt-4 text-xl text-gray-100 max-w-2xl mx-auto drop-shadow-md"
+                >
                     ¿Tienes alguna pregunta o propuesta de colaboración? Estamos
                     aquí para ayudarte.
                 </p>
