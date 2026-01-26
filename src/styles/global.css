@@ -39,14 +39,146 @@ body {
   @apply bg-gray-200 rounded-full;
 }
 
-/* Contact Page Styles */
-/* Animación para el formulario de contacto */
-form input:focus,
-form textarea:focus {
+/* ============================================
+   Contact Form Styles (from HTML5 reference)
+   ============================================ */
+
+/* Form container */
+#contact-form {
+  background: #F9F9F9;
+  padding: 25px;
+  border-radius: 8px;
+}
+
+/* Form headings */
+#contact-form h2 {
+  color: #2563eb;
+  display: block;
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+#contact-form h3 {
+  margin: 5px 0 20px;
+  display: block;
+  font-size: 14px;
+  color: #666;
+  font-weight: 400;
+}
+
+/* Fieldset reset */
+#contact-form fieldset {
+  border: none !important;
+  margin: 0 0 15px;
+  min-width: 100%;
+  padding: 0;
+  width: 100%;
+}
+
+/* Input and textarea base styles */
+#contact-form input[type="text"],
+#contact-form input[type="email"],
+#contact-form input[type="tel"],
+#contact-form input[type="url"],
+#contact-form textarea {
+  width: 100%;
+  border: 1px solid #CCC;
+  background: #FFF;
+  margin: 0 0 8px;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+/* Hover effects */
+#contact-form input[type="text"]:hover,
+#contact-form input[type="email"]:hover,
+#contact-form input[type="tel"]:hover,
+#contact-form input[type="url"]:hover,
+#contact-form textarea:hover {
+  border: 1px solid #AAA;
+}
+
+/* Focus effects */
+#contact-form input:focus,
+#contact-form textarea:focus {
+  outline: 0;
+  border: 1px solid #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Textarea specific */
+#contact-form textarea {
+  height: 120px;
+  max-width: 100%;
+  resize: vertical;
+}
+
+/* Submit button */
+#contact-form button[type="submit"] {
+  cursor: pointer;
+  width: 100%;
+  border: none;
+  background: #2563eb;
+  color: #FFF;
+  margin: 10px 0 5px;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 6px;
+  transition: background-color 0.3s ease-in-out, transform 0.2s ease;
+}
+
+#contact-form button[type="submit"]:hover {
+  background: #1d4ed8;
   transform: translateY(-2px);
+}
+
+#contact-form button[type="submit"]:active {
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+  transform: translateY(0);
+}
+
+/* Placeholder styles */
+#contact-form input::placeholder,
+#contact-form textarea::placeholder {
+  color: #888;
+  opacity: 1;
+}
+
+#contact-form input::-webkit-input-placeholder,
+#contact-form textarea::-webkit-input-placeholder {
+  color: #888;
+}
+
+#contact-form input:-moz-placeholder,
+#contact-form textarea:-moz-placeholder {
+  color: #888;
+}
+
+#contact-form input::-moz-placeholder,
+#contact-form textarea::-moz-placeholder {
+  color: #888;
+}
+
+#contact-form input:-ms-input-placeholder,
+#contact-form textarea:-ms-input-placeholder {
+  color: #888;
+}
+
+/* Labels */
+#contact-form label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #374151;
+  font-size: 14px;
 }
 
 /* Efecto hover en botones sociales */
 .bg-white\/10:hover {
   transform: scale(1.1);
+  transition: transform 0.2s ease;
 }
