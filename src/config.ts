@@ -18,6 +18,7 @@ export const SITE = {
   email: 'cesararath1976@gmail.com',
   phone: '+52 7751505705',
   location: 'Tulancingo, Hidalgo',
+  horario: 'Lunes a Viernes de 9:00 a 17:00',
 
   // Hero Section (Página Principal)
   hero: {
