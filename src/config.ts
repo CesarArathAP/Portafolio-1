@@ -33,6 +33,7 @@ export const SITE = {
     { text: 'Áreas de Especialización', link: '/research', key: 'research' },
     { text: 'Logros', link: '/achievements', key: 'achievements' },
     { text: 'Perfil Completo', link: '/profile', key: 'profile' },
+    { text: 'Ponte en Contacto', link: '/contact', key: 'contact' },
   ],
 
 
