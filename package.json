@@ -36,6 +36,7 @@
   },
   "dependencies": {
     "@astrojs/check": "^0.9.6",
+    "@astrojs/node": "^9.5.2",
     "@astrojs/react": "^4.4.2",
     "@resvg/resvg-js": "^2.6.2",
     "@tailwindcss/vite": "^4.1.17",
@@ -44,6 +45,7 @@
     "astro": "^5.16.12",
     "bibtex-parse-js": "^0.0.24",
     "lucide-react": "^0.555.0",
+    "mailersend": "^2.6.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "satori": "^0.18.3",
