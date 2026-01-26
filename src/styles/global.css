@@ -13,12 +13,15 @@ body {
 ::-webkit-scrollbar {
   width: 8px;
 }
+
 ::-webkit-scrollbar-track {
   @apply bg-gray-50;
 }
+
 ::-webkit-scrollbar-thumb {
   @apply bg-gray-300 rounded-full;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   @apply bg-gray-400;
 }
@@ -27,9 +30,23 @@ body {
 .custom-scrollbar::-webkit-scrollbar {
   width: 4px;
 }
+
 .custom-scrollbar::-webkit-scrollbar-track {
   background: transparent;
 }
+
 .custom-scrollbar::-webkit-scrollbar-thumb {
   @apply bg-gray-200 rounded-full;
+}
+
+/* Contact Page Styles */
+/* Animación para el formulario de contacto */
+form input:focus,
+form textarea:focus {
+  transform: translateY(-2px);
+}
+
+/* Efecto hover en botones sociales */
+.bg-white\/10:hover {
+  transform: scale(1.1);
 }
