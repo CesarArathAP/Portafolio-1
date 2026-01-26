@@ -278,10 +278,21 @@ import heroImage from "../assets/hero-real.jpg";
 
                             <button
                                 type="submit"
-                                class="w-full bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all duration-300 shadow-lg hover:shadow-xl"
+                                id="submit-btn"
+                                class="w-full bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all duration-300 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
                             >
-                                Enviar mensaje
+                                <span id="btn-text">Enviar mensaje</span>
+                                <span id="btn-loading" class="hidden"
+                                    >Enviando...</span
+                                >
                             </button>
+
+                            <!-- Message area for success/error -->
+                            <div
+                                id="form-message"
+                                class="hidden mt-4 p-4 rounded-lg"
+                            >
+                            </div>
 
                             <p class="text-sm text-gray-500 text-center">
                                 * Campos obligatorios
@@ -293,3 +304,5 @@ import heroImage from "../assets/hero-real.jpg";
         </div>
     </section>
 </Layout>
+
+<script src="../js/ui_contact.js"></script>
