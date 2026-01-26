@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { MailerSend, EmailParams, Sender, Recipient } from 'mailersend';
 import { getContactEmailTemplate, getContactEmailText } from '../../utils/emailTemplate.js';
+import { SITE } from '../../config';
 
 // Enable server-side rendering for this endpoint
 export const prerender = false;
@@ -65,7 +66,7 @@ export const POST: APIRoute = async ({ request }) => {
             import.meta.env.MAILERSEND_FROM_EMAIL || 'noreply@yourdomain.com',
             import.meta.env.MAILERSEND_FROM_NAME || 'Portafolio Contact Form'
         );
-        const recipients = [new Recipient('cesararath1976@gmail.com', 'Cesar Angeles')];
+        const recipients = [new Recipient(SITE.email, SITE.author)];
 
         // Generar templates de email
         const htmlContent = getContactEmailTemplate(data);
