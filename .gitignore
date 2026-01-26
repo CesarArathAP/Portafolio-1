@@ -42,3 +42,6 @@ coverage/
 
 # Backups
 backup/
+
+# HTML5
+html5/
