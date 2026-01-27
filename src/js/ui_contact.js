@@ -1,4 +1,4 @@
-// Contact form handling
+// Contact form handling with Formspree
 const form = document.getElementById("contact-form");
 const submitBtn = document.getElementById("submit-btn");
 const btnText = document.getElementById("btn-text");
@@ -16,30 +16,21 @@ form?.addEventListener("submit", async (e) => {
 
     // Obtener datos del formulario
     const formData = new FormData(form);
-    const data = {
-        name: formData.get("name"),
-        email: formData.get("email"),
-        phone: formData.get("phone"),
-        subject: formData.get("subject"),
-        message: formData.get("message"),
-    };
 
     try {
-        // Enviar datos al API
-        const response = await fetch("/api/contact", {
+        // Enviar datos a Formspree
+        const response = await fetch(form.action, {
             method: "POST",
+            body: formData,
             headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify(data),
+                'Accept': 'application/json'
+            }
         });
-
-        const result = await response.json();
 
         // Mostrar mensaje
         formMessage.classList.remove("hidden");
 
-        if (result.success) {
+        if (response.ok) {
             // Éxito
             formMessage.className =
                 "mt-4 p-4 rounded-lg bg-green-50 border border-green-200 text-green-800";
@@ -50,7 +41,7 @@ form?.addEventListener("submit", async (e) => {
                     </svg>
                     <div>
                         <p class="font-semibold">¡Mensaje enviado exitosamente!</p>
-                        <p class="text-sm mt-1">${result.message}</p>
+                        <p class="text-sm mt-1">Te responderemos pronto.</p>
                     </div>
                 </div>
             `;
@@ -59,6 +50,7 @@ form?.addEventListener("submit", async (e) => {
             form.reset();
         } else {
             // Error
+            const data = await response.json();
             formMessage.className =
                 "mt-4 p-4 rounded-lg bg-red-50 border border-red-200 text-red-800";
             formMessage.innerHTML = `
@@ -68,7 +60,7 @@ form?.addEventListener("submit", async (e) => {
                     </svg>
                     <div>
                         <p class="font-semibold">Error al enviar el mensaje</p>
-                        <p class="text-sm mt-1">${result.message}</p>
+                        <p class="text-sm mt-1">${data.error || 'Por favor, intenta nuevamente.'}</p>
                     </div>
                 </div>
             `;
