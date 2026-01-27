@@ -7,8 +7,8 @@ import react from '@astrojs/react';
 // https://astro.build/config
 export default defineConfig({
   // GitHub Pages configuration
-  site: 'https://cesararath.github.io',
-  base: '/scholar-lite',
+  site: 'https://cesararathap.github.io',
+  base: '/Portafolio-1',
   output: 'static',
 
   compressHTML: true,
