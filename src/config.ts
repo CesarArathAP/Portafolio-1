@@ -1,3 +1,4 @@
+// Configuración del sitio web
 import heroImage from './assets/hero-real.jpg';
 
 export const SITE = {
