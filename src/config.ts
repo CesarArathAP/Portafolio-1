@@ -32,7 +32,7 @@ export const SITE = {
   // Navigation
   nav: [
     { text: 'Inicio', link: '/Portafolio-1', key: 'home' },
-    { text: 'Áreas de Especialización', link: '/Portafolio-1/research', key: 'research' },
+    { text: 'Habilidades Técnicas', link: '/Portafolio-1/research', key: 'research' },
     { text: 'Logros', link: '/Portafolio-1/achievements', key: 'achievements' },
     { text: 'Perfil Completo', link: '/Portafolio-1/profile', key: 'profile' },
     { text: 'Ponte en Contacto', link: '/Portafolio-1/contact', key: 'contact' },
