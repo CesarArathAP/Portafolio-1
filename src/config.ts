@@ -65,7 +65,7 @@ export const LOGO_IMAGE = {
 
 export const SOCIALS = [
   {
-    link: 'https://github.com/CesarArathAP', // Tu GitHub
+    link: 'https://github.com/CesarArathAP', // Mi GitHub
     active: true,
   },
   {
