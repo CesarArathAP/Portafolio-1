@@ -13,8 +13,8 @@ export const SITE = {
   // Información Personal
   labName: 'Portafolio',
   university: 'Ingeniero en Gestión y Desarrollo de Software',
-  logo: '/scholar-lite/assets/logo-real.svg',
-  avatar: '/scholar-lite/assets/logo-real.svg',
+  logo: '/Portafolio-1/assets/logo-real.svg',
+  avatar: '/Portafolio-1/assets/logo-real.svg',
   email: 'cesararath1976@gmail.com',
   phone: '+52 7751505705',
   location: 'Tulancingo, Hidalgo',
@@ -30,11 +30,11 @@ export const SITE = {
 
   // Navigation
   nav: [
-    { text: 'Inicio', link: '/scholar-lite', key: 'home' },
-    { text: 'Áreas de Especialización', link: '/scholar-lite/research', key: 'research' },
-    { text: 'Logros', link: '/scholar-lite/achievements', key: 'achievements' },
-    { text: 'Perfil Completo', link: '/scholar-lite/profile', key: 'profile' },
-    { text: 'Ponte en Contacto', link: '/scholar-lite/contact', key: 'contact' },
+    { text: 'Inicio', link: '/Portafolio-1', key: 'home' },
+    { text: 'Áreas de Especialización', link: '/Portafolio-1/research', key: 'research' },
+    { text: 'Logros', link: '/Portafolio-1/achievements', key: 'achievements' },
+    { text: 'Perfil Completo', link: '/Portafolio-1/profile', key: 'profile' },
+    { text: 'Ponte en Contacto', link: '/Portafolio-1/contact', key: 'contact' },
   ],
 
 
