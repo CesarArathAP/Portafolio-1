@@ -29,7 +29,7 @@ export const SITE = {
     image: heroImage, // Imagen hero
   },
 
-  // Navigation
+  // Navigation de Menu
   nav: [
     { text: 'Inicio', link: '/Portafolio-1', key: 'home' },
     { text: 'Habilidades Técnicas', link: '/Portafolio-1/research', key: 'research' },
