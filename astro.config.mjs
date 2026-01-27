@@ -6,6 +6,11 @@ import react from '@astrojs/react';
 
 // https://astro.build/config
 export default defineConfig({
+  // GitHub Pages configuration
+  site: 'https://cesararath.github.io',
+  base: '/scholar-lite',
+  output: 'static',
+
   compressHTML: true,
   build: {
     inlineStylesheets: 'always',
